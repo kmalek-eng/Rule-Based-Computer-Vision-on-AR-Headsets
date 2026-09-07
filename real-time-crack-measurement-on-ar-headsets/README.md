@@ -28,5 +28,5 @@ The AR measurement pipeline was evaluated on four field cracks using caliper mea
 
 ![Field crack measurement results](./media/CM_results.svg)
 
-[Watch the AR crack measurement demo](./Untitled%20video%20-%20Trim.mp4)
+https://github.com/user-attachments/assets/8511b876-22a0-483c-a78b-c802519c93e8
 
