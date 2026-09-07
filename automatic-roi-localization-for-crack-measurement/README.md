@@ -1,40 +1,48 @@
-ROI Version: Mixed Reality App for Defect Quantification
-Overview
-This Mixed Reality application focuses on defect quantification, utilizing Canny Edge Detection with horizontal pixel-level analysis.
-An automatic Region of Interest (ROI) algorithm is integrated to improve processing time. The following videos shows how the ROI version improve the processing time:
+# Automatic ROI Localization for Crack Measurement
+
+This project implements an automatic ROI selection method for crack measurement on AR headsets. The goal is to reduce on-device image-processing time while maintaining measurement accuracy.
+
+## Methodology
+
+The AR-ROI algorithm integrates automatic region-of-interest selection with the crack-measurement pipeline, which uses Canny edge detection and horizontal pixel analysis to detect crack edges and estimate crack dimensions.
+
+The image is divided into rectangular segments and scanned until the fraction of detected edge pixels exceeds a user-defined threshold. Once a candidate segment is found, crack measurement is applied to that segment and its two neighbors. The segment with the highest edge-pixel count defines the search region in the next row.
+
+The process continues row by row, with a limited look-ahead to handle discontinuous cracks, until the crack ends or no qualifying segment is found.
+
+![AR-ROI method](../ROI_method.png)
+
+## Runtime analysis
+
+For an $n \times m$ image region, the original crack-measurement algorithm has asymptotic runtime
+
+$$
+O(nmp^2)
+$$
+
+where $p$ is the size of the largest image-processing kernel.
+
+For AR-ROI,
+
+$$
+O\left(n\frac{m}{m'}p^2\right)=O(np'p^2)
+$$
+
+where $m'$ is the number of horizontal segments and
+
+$$
+p'=\frac{m}{m'}
+$$
+
+is the segment width in pixels. Thus, increasing the number of horizontal segments reduces the asymptotic runtime, while the number of vertical segments $n'$ does not affect its asymptotic order. Since $p' \ge p$, the minimum asymptotic runtime is bounded by
+
+$$
+\Omega(np^3)
+$$
+
+The experiments show the same trend for 876×1560, 876×780, and 576×680 images: processing time decreases as the number of horizontal segments increases.
+
+![Runtime vs. number of horizontal segments](../ROI_time.png)
 
 
-
-
-https://github.com/KaMa85/ROI/assets/82784239/b6d28e3e-6c15-442d-9995-fbf5e59e95cf
-
-
-
-
-https://github.com/KaMa85/ROI/assets/82784239/0ef86d42-0d79-4b3c-8d73-0f19820b748e
-
-
-
- 
-
-Development Stage
-The application is in development and not final. It successfully implements defect detection and quantification but lacks perspective correction.
-
-Algorithm Description
-The NewMeasurement algorithm operates as follows:
-
-It scans predefined rows (rowmax) and columns (m'), segmenting the image based on n/n’ and m/m’ ratios for detailed analysis.
-For each segment, the Canny algorithm detects edges using tmin and tmax as thresholds.
-If the processed pixel count (PP) in a segment exceeds a minimum threshold (pmin), indicating potential defects, the analysis extends to adjacent segments.
-The algorithm then quantifies defect dimensions within these areas, accumulating crack dimension data.
-Through iterative adjustments, it refines the focus based on edge intensity, ensuring efficient defect identification and dimension accumulation.
-The process ends by returning the dimensions of detected defects.
-Future Directions
-Future updates will include perspective correction to align the application's output more closely with actual dimensions.
-
-Using the Application
-Set up your Mixed Reality environment as required.
-Follow the repository setup instructions for application integration.
-Calibration and testing with tmin and tmax parameters are recommended based on specific use cases.
-This README outlines the application's functionality, its current stage of development, and the roadmap for future enhancements. 
-The inclusion of an automatic ROI algorithm marks progress in the application’s development, aiming for improved efficiency in Mixed Reality defect detection and quantification.
+https://github.com/user-attachments/assets/e5372ac8-b35c-4046-8e80-8c1eee9c6b4f
