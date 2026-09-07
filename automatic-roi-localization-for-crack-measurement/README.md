@@ -45,4 +45,4 @@ The experiments show the same trend for 876×1560, 876×780, and 576×680 images
 ![Runtime vs. number of horizontal segments](../ROI_time.png)
 
 
-https://github.com/user-attachments/assets/e5372ac8-b35c-4046-8e80-8c1eee9c6b4f
+https://github.com/user-attachments/assets/29938df0-a6ef-4b60-9cbd-13346c809c21
