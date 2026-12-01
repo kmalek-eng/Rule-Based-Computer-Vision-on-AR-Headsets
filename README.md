@@ -1,7 +1,8 @@
 # Rule-Based Computer Vision on AR Headsets
 
-This repository contains three on-device computer vision projects for AR headsets:
+This repository contains two on-device computer vision projects for AR headsets:
 
-- `roi-detection`: Automatic region-of-interest detection for cracks
-- `crack-detection`: Real-time crack detection
-- `crack-measurement`: Real-time crack measurement
+- `automatic-roi-localization-for-crack-measurement`: Automatic region-of-interest detection for cracks
+- `real-time-crack-measurement-on-ar-headsets`: Real-time crack measurement
+
+
